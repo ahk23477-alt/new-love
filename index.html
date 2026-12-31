@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Year Crush 2027 💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #4a154b 0%, #1d0b2b 55%, #09040f 100%);
+      color: #fff6fa;
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 92px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    canvas#fx { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .petal {
+      position: fixed; top: -24px; pointer-events: none; z-index: 1;
+      animation: fallPetal linear infinite; opacity: 0.85;
+    }
+    @keyframes fallPetal {
+      0% { transform: translateY(-24px) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
+    }
+    .wrap { width: 100%; max-width: 455px; position: relative; z-index: 2; }
+    .hero {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 212, 121, 0.45);
+      border-radius: 28px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255, 212, 121, 0.2);
+      color: #ffe082;
+      border: 1px solid rgba(255, 212, 121, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pill-rose { background: #ffe3ec; color: #b51754; border-color: #fcc2d7; }
+    h1 { font-size: 1.52rem; margin-bottom: 8px; }
+    h2 { font-size: 1.14rem; color: #9c164b; margin-bottom: 8px; }
+    p.sub { font-size: 0.92rem; line-height: 1.65; color: #fce7f3; margin-bottom: 12px; }
+    .card {
+      background: #fffaf7; color: #3a1d2a;
+      border-radius: 24px; padding: 18px 16px;
+      margin-bottom: 14px; border: 1.5px solid #f2d7e0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+    .btn {
+      border: none; border-radius: 999px; padding: 10px 16px;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      background: linear-gradient(45deg, #ff2a6d, #ff758c);
+      color: #fff; margin: 4px; transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-gold { background: linear-gradient(45deg, #f59f00, #ffe066); color: #2b1606; }
+    .btn-soft { background: #ffe3ec; color: #a61e4d; }
+    .timer { font-size: 1.15rem; font-weight: 800; color: #d6336c; text-align: center; }
+
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .polaroid {
+      background: #fff; border: 1.5px solid #f3d2dc;
+      border-radius: 14px; padding: 6px 6px 10px; text-align: center; cursor: pointer;
+    }
+    .polaroid img { width: 100%; height: 112px; object-fit: cover; border-radius: 10px; margin-bottom: 4px; }
+    .polaroid.wide { grid-column: span 2; }
+    .polaroid.wide img { height: 148px; }
+    .polaroid small { font-size: 0.77rem; color: #9c164b; font-weight: 600; }
+
+    .meter-bg { height: 18px; background: #f8dce5; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .meter-fill { height: 100%; width: 25%; background: linear-gradient(90deg, #ff758c, #ff2a6d); transition: width 0.35s ease; }
+
+    .scratch-wrap { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid #f3c6d5; background: #fff; }
+    .scratch-secret { padding: 16px 14px; font-size: 0.92rem; line-height: 1.75; color: #5c1c35; }
+    canvas#vowCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+    .box-note {
+      background: #fff0f5; border-radius: 14px; padding: 12px;
+      margin-top: 8px; font-size: 0.9rem; line-height: 1.65; color: #5c1c35; min-height: 48px;
+    }
+    .wheel-out {
+      background: #fff0f5; border: 2px dashed #ff4d8d; border-radius: 16px;
+      padding: 15px; text-align: center; font-weight: 800; color: #c2255c; margin: 8px 0;
+    }
+    .coupon {
+      background: #fff3f7; border-left: 6px solid #e64980; border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.86rem;
+    }
+    .coupon button { background: #e64980; color: #fff; border: none; border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .coupon.used { opacity: 0.6; border-left-color: #868e96; }
+    .coupon.used button { background: #868e96; }
+    .check-row { padding: 7px 0; border-bottom: 1px dashed #edd4dd; font-size: 0.89rem; cursor: pointer; }
+    .check-row:last-child { border-bottom: none; }
+    .input-line { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e6bfd0; margin-bottom: 8px; font-size: 0.9rem; outline: none; }
+    .stamp {
+      display: none; margin-top: 10px; padding: 14px; border-radius: 16px;
+      border: 3px dashed #d6336c; background: #fff0f5; color: #a61e4d; font-weight: 800; text-align: center;
+    }
+    .runner-track {
+      position: fixed; bottom: 0; left: 0; width: 100%; height: 60px;
+      background: rgba(25, 10, 42, 0.85); border-top: 1.5px solid rgba(255, 224, 130, 0.4);
+      z-index: 6; overflow: hidden; cursor: pointer;
+    }
+    .runner-wrap {
+      position: absolute; bottom: 6px; display: inline-flex; align-items: center; gap: 6px;
+      animation: runAcross 10s linear infinite; white-space: nowrap;
+    }
+    @keyframes runAcross {
+      0% { left: -140px; transform: scaleX(1); }
+      49% { left: calc(100% - 95px); transform: scaleX(1); }
+      50% { left: calc(100% - 95px); transform: scaleX(-1); }
+      99% { left: -140px; transform: scaleX(-1); }
+      100% { left: -140px; transform: scaleX(1); }
+    }
+    .runner-bubble { background: #fff; color: #d6336c; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 12px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86); justify-content: center; align-items: center; z-index: 25; padding: 18px; }
+    .modal img { max-width: 100%; max-height: 82vh; border-radius: 16px; border: 3px solid #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <div class="wrap">
+    <!-- 1, 2, 3: HERO + MUSIC + FIREWORKS -->
+    <div class="hero">
+      <div class="pill">1. HAPPY NEW YEAR 2027 · CRUSH EDITION</div>
+      <h1>နှစ်သစ်မှာ ဖွင့်ပြောချင်တဲ့ စကား 💖</h1>
+      <p class="sub">2027 ကို မင်းရဲ့ အပြုံးလေးနဲ့ စတင်ချင်လို့ ဒီစာလေး ပြင်ဆင်ထားတယ်နော်</p>
+      <button class="btn btn-gold" onclick="toggleMusic()">🎵 2. သီချင်း ဖွင့် / ပိတ်</button>
+      <button class="btn" onclick="launchFireworks(5)">🎆 3. မီးရှူးမီးပန်း ပစ်မယ်</button>
+    </div>
+
+    <!-- 4: COUNTDOWN -->
+    <div class="card" style="text-align:center;">
+      <div class="pill pill-rose">4. COUNTDOWN</div>
+      <h2>2027 Countdown ⏳</h2>
+      <div class="timer" id="countdown">--</div>
+    </div>
+
+    <!-- 6, 7: 3 PHOTOS + ZOOM -->
+    <div class="card">
+      <div class="pill pill-rose">6 & 7. PHOTO GALLERY & ZOOM</div>
+      <h2>ကိုယ် အကြိုက်ဆုံး ပုံလေး ၃ ပုံ 📸</h2>
+      <div class="photo-grid">
+        <div class="polaroid wide" onclick="zoomPhoto('1.jpg')"><img src="1.jpg" alt="1" /><small>မြင်တိုင်း ရင်ခုန်ရတဲ့ ပုံလေး ✨</small></div>
+        <div class="polaroid" onclick="zoomPhoto('2.jpg')"><img src="2.jpg" alt="2" /><small>ချစ်ဖို့ကောင်းလွန်းတယ် 🌸</small></div>
+        <div class="polaroid" onclick="zoomPhoto('3.jpg')"><img src="3.jpg" alt="3" /><small>2027 Crush 💖</small></div>
+      </div>
+    </div>
+
+    <!-- 8: CRUSH METER -->
+    <div class="card" style="text-align:center;">
+      <div class="pill pill-rose">8. CRUSH METER</div>
+      <h2>Crush ရာခိုင်နှုန်း 💓</h2>
+      <div class="meter-bg"><div class="meter-fill" id="crushBar"></div></div>
+      <div id="crushText" style="font-weight:700; color:#b51754; margin-bottom:8px;">25% · သဘောကျနေပြီ</div>
+      <button class="btn" onclick="boostCrush()">💘 ထပ်တိုင်းမယ်</button>
+    </div>
+
+    <!-- 9: SCRATCH CONFESSION -->
+    <div class="card">
+      <div class="pill pill-rose">9. SCRATCH CONFESSION</div>
+      <h2>လက်နဲ့ ခြစ်ကြည့်ပါ ✍️</h2>
+      <div class="scratch-wrap">
+        <div class="scratch-secret">အမှန်အတိုင်း ပြောရရင် ငါ မင်းကို အရမ်း Crush နေတာပါ။ 2027 မှာ ပိုခင်ခွင့်ရမလား? 💌</div>
+        <canvas id="vowCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- 10: OPEN WHEN -->
+    <div class="card">
+      <div class="pill pill-rose">10. OPEN WHEN</div>
+      <h2>Open-When Cards 💌</h2>
+      <button class="btn" onclick="openWhen('miss')">🥺 လွမ်းရင်</button>
+      <button class="btn" onclick="openWhen('sleep')">🌙 အိပ်မပျော်ရင်</button>
+      <button class="btn" onclick="openWhen('pulse')">💓 ရင်ခုန်ရင်</button>
+      <div class="box-note" id="openOut">ကတ်တစ်ခုကို နှိပ်ကြည့်ပါ</div>
+    </div>
+
+    <!-- 11: REASON FLIPPER -->
+    <div class="card">
+      <div class="pill pill-rose">11. REASON FLIPPER</div>
+      <h2>မင်းကို သဘောကျတဲ့ အချက် ✨</h2>
+      <div class="box-note" id="reasonOut">ခလုတ်နှိပ်ပြီး ဖတ်ကြည့်ပါ</div>
+      <button class="btn btn-soft" onclick="nextReason()">နောက်တစ်ချက်</button>
+    </div>
+
+    <!-- 12: DATE WHEEL -->
+    <div class="card">
+      <div class="pill pill-rose">12. DATE WHEEL</div>
+      <h2>New Year Date ကံစမ်းမဲ 🎡</h2>
+      <div class="wheel-out" id="wheelOut">✨ လှည့်ဖို့ အသင့်ပဲ ✨</div>
+      <button class="btn btn-gold" style="width:100%;" onclick="spinWheel()">🎲 လှည့်မယ်</button>
+    </div>
+
+    <!-- 13: SKY LANTERNS -->
+    <div class="card" style="text-align:center;">
+      <div class="pill pill-rose">13. SKY LANTERNS</div>
+      <h2>ဆုတောင်း မီးပုံးပျံ 🏮</h2>
+      <button class="btn" onclick="launchLantern()">🏮 လွှတ်တင်မယ်</button>
+      <div id="lanternText" style="margin-top:6px; font-weight:700; color:#9c164b;">လွှတ်တင်ပြီးသား : 0 စင်း</div>
+    </div>
+
+    <!-- 14: COUPONS -->
+    <div class="card">
+      <div class="pill pill-rose">14. COUPONS</div>
+      <h2>Crush VIP ကူပွန်များ 🎟️</h2>
+      <div class="coupon" id="cp1"><div><strong>☕ ကော်ဖီတိုက်ကတ်</strong></div><button onclick="useCoupon('cp1', this)">သုံးမယ်</button></div>
+      <div class="coupon" id="cp2"><div><strong>🎧 စကားနားထောင်ကတ်</strong></div><button onclick="useCoupon('cp2', this)">သုံးမယ်</button></div>
+      <div class="coupon" id="cp3"><div><strong>📸 ဓာတ်ပုံအတူရိုက်ကတ်</strong></div><button onclick="useCoupon('cp3', this)">သုံးမယ်</button></div>
+    </div>
+
+    <!-- 15: MOOD SELECTOR -->
+    <div class="card">
+      <div class="pill pill-rose">15. MOOD</div>
+      <h2>အခု ခံစားချက် 🎭</h2>
+      <button class="btn btn-soft" onclick="setMood('ရင်ခုန်နေတယ် 💓')">ရင်ခုန်နေတယ်</button>
+      <button class="btn btn-soft" onclick="setMood('ရှက်နေတယ် 😊')">ရှက်နေတယ်</button>
+      <button class="btn btn-soft" onclick="setMood('ပျော်နေတယ် ✨')">ပျော်နေတယ်</button>
+      <div class="box-note" id="moodOut">ရွေးထားတာ မရှိသေးပါ</div>
+    </div>
+
+    <!-- 16: WISH JAR -->
+    <div class="card">
+      <div class="pill pill-rose">16. WISH JAR</div>
+      <h2>2027 ဆုတောင်းထည့်မယ် ⭐</h2>
+      <input class="input-line" id="wishInput" placeholder="နှစ်သစ်ဆုတောင်းလေး ရေးပါ..." />
+      <button class="btn" onclick="addWish()">⭐ ထည့်မယ်</button>
+      <div id="wishList" style="margin-top:8px; font-size:0.88rem; color:#9c164b;"></div>
+    </div>
+
+    <!-- 17: BUCKET LIST -->
+    <div class="card">
+      <div class="pill pill-rose">17. BUCKET LIST</div>
+      <h2>2027 အတူလုပ်ချင်တာ 📝</h2>
+      <div class="check-row" onclick="toggleCheck(this)">☐ ကော်ဖီဆိုင် အတူထိုင်မယ်</div>
+      <div class="check-row" onclick="toggleCheck(this)">☐ ညနေခင်း လမ်းလျှောက်မယ်</div>
+      <div class="check-row" onclick="toggleCheck(this)">☐ ပိုရင်းနှီးအောင် နေမယ်</div>
+    </div>
+
+    <!-- 19: STAMP -->
+    <div class="card" style="text-align:center;">
+      <div class="pill pill-rose">19. STAMP</div>
+      <h2>Crush Approved တံဆိပ် 💘</h2>
+      <button class="btn btn-gold" onclick="showStamp()">✨ တံဆိပ်တုံး ထုမယ်</button>
+      <div class="stamp" id="stampOut">💖 2027 CRUSH CONFESSION SENT 💖</div>
+    </div>
+
+    <!-- 20: REPLY COPIER -->
+    <div class="card">
+      <div class="pill pill-rose">20. REPLY COPIER</div>
+      <h2>ပြန်ပို့ဖို့ စာတို ကူးယူမယ် 📋</h2>
+      <input class="input-line" id="replyInput" placeholder="ဥပမာ - Happy New Year ပါ၊ တွေ့ရတာ ပျော်တယ် 😊" />
+      <button class="btn" style="width:100%;" onclick="copyReply()">📋 ကူးယူမယ်</button>
+      <div id="copyMsg" style="margin-top:6px; font-size:0.85rem; color:#9c164b; text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- 18: RUNNING CHARACTER -->
+  <div class="runner-track" onclick="pokeRunner()">
+    <div class="runner-wrap">
+      <span style="font-size:1.9rem;">🧸</span>
+      <span class="runner-bubble" id="runnerMsg">Happy New Year 💖</span>
+    </div>
+  </div>
+
+  <div class="modal" id="photoModal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Zoom" />
+  </div>
+
+  <script>
+    // 5. Falling blossoms
+    const petals = ['🌸', '✨', '💖', '🌷'];
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.innerText = petals[i % petals.length];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (0.95 + Math.random() * 0.6) + 'rem';
+      p.style.animationDuration = (6 + Math.random() * 6) + 's';
+      p.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(p);
+    }
+
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let particles = [], lanterns = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize); resize();
+
+    function toggleMusic() {
+      const m = document.getElementById("bgMusic");
+      if (m.paused) m.play().catch(() => {}); else m.pause();
+    }
+
+    function launchFireworks(bursts = 3) {
+      const colors = ["#ffe082", "#ff2a6d", "#ff8fa3", "#74c0fc", "#ffffff"];
+      for (let b = 0; b < bursts; b++) {
+        const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        const cy = Math.random() * canvas.height * 0.4 + 40;
+        for (let i = 0; i < 30; i++) {
+          const ang = (Math.PI * 2 * i) / 30, spd = Math.random() * 3.6 + 1.2;
+          particles.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, alpha: 1, color: colors[Math.floor(Math.random() * colors.length)] });
+        }
+      }
+    }
+
+    let lCount = 0;
+    function launchLantern() {
+      lCount++;
+      document.getElementById("lanternText").innerText = `လွှတ်တင်ပြီးသား : ${lCount} စင်း`;
+      lanterns.push({ x: Math.random() * (canvas.width - 30) + 15, y: canvas.height + 20, vy: -(1.2 + Math.random() * 1.1), sway: Math.random() * Math.PI * 2 });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.alpha -= 0.016;
+        ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+      lanterns = lanterns.filter(l => l.y > -40);
+      ctx.globalAlpha = 0.9;
+      lanterns.forEach(l => {
+        l.y += l.vy; l.sway += 0.04;
+        const lx = l.x + Math.sin(l.sway) * 14;
+        ctx.fillStyle = "#ff922b"; ctx.beginPath(); ctx.roundRect(lx - 10, l.y - 14, 20, 24, 6); ctx.fill();
+      });
+      ctx.globalAlpha = 1; requestAnimationFrame(animate);
+    }
+    animate();
+
+    function updateCountdown() {
+      const diff = new Date("2027-01-01T00:00:00+06:30").getTime() - Date.now();
+      const el = document.getElementById("countdown");
+      if (diff <= 0) { el.innerText = "🎉 Happy New Year 2027! 🎉"; return; }
+      const d = Math.floor(diff / 86400000), h = Math.floor((diff / 3600000) % 24), m = Math.floor((diff / 60000) % 60), s = Math.floor((diff / 1000) % 60);
+      el.innerText = `${d} ရက် · ${h} နာရီ · ${m} မိနစ် · ${s} စက္ကန့်`;
+    }
+    setInterval(updateCountdown, 1000); updateCountdown();
+
+    function zoomPhoto(src) { document.getElementById("modalImg").src = src; document.getElementById("photoModal").style.display = "flex"; }
+
+    let cVal = 25;
+    function boostCrush() {
+      cVal = Math.min(100, cVal + 25);
+      document.getElementById("crushBar").style.width = cVal + "%";
+      document.getElementById("crushText").innerText = cVal >= 100 ? "100% · အရမ်း Crush နေပြီ 💘" : `${cVal}% · ရင်ခုန်လာပြီ 🥰`;
+      if (cVal >= 100) launchFireworks(4);
+    }
+
+    function openWhen(k) {
+      const map = {
+        miss: "စာလေးတစ်ကြောင်း ပို့လိုက်ပါ — အမြဲပျော်အောင် ဖြေပေးမယ် 🥺",
+        sleep: "ကောင်းကောင်းအိပ်နော်၊ 2027 မှာ အပြုံးလေးနဲ့ ပြန်တွေ့မယ် 🌙",
+        pulse: "ငါလည်း မင်းကို တွေးပြီး ရင်ခုန်နေတာပါ 💓"
+      };
+      document.getElementById("openOut").innerText = map[k];
+    }
+
+    const reasons = ["မင်းရဲ့ အပြုံးလေးက သဘာဝကျပြီး လှလို့ ✨", "စကားပြောရင် အချိန်ကုန်မြန်လို့ 😊", "2027 မှာ ပိုခင်ချင်လို့ 💖"];
+    let rIdx = 0;
+    function nextReason() { document.getElementById("reasonOut").innerText = reasons[rIdx % reasons.length]; rIdx++; }
+
+    const wheelItems = ["☕ ကော်ဖီအတူသောက်မယ်", "🍜 နှစ်သစ်မုန့်စားမယ်", "📸 ပုံလှလှတွေ ရိုက်မယ်", "🎶 သီချင်းအတူနားထောင်မယ်"];
+    function spinWheel() {
+      const el = document.getElementById("wheelOut"); let i = 0;
+      const t = setInterval(() => { el.innerText = wheelItems[i % wheelItems.length]; i++; if (i > 12) { clearInterval(t); launchFireworks(3); } }, 85);
+    }
+
+    function useCoupon(id, btn) { document.getElementById(id).classList.add("used"); btn.innerText = "သုံးပြီး ✅"; launchFireworks(2); }
+    function setMood(m) { document.getElementById("moodOut").innerText = "ရွေးထားတာ : " + m; }
+    function addWish() {
+      const inp = document.getElementById("wishInput"), v = inp.value.trim();
+      if (!v) return;
+      const d = document.createElement("div"); d.innerText = "⭐ " + v;
+      document.getElementById("wishList").prepend(d); inp.value = ""; launchLantern();
+    }
+    function toggleCheck(el) { el.innerText = el.innerText.startsWith("☐") ? el.innerText.replace("☐", "✅") : el.innerText.replace("✅", "☐"); }
+    function showStamp() { document.getElementById("stampOut").style.display = "block"; launchFireworks(4); }
+
+    const rMsgs = ["Happy New Year 💖", "Crush နေတယ်နော် 🥰", "2027 မှာ တွေ့မယ် ✨"];
+    let rmIdx = 0;
+    function pokeRunner() { rmIdx++; document.getElementById("runnerMsg").innerText = rMsgs[rmIdx % rMsgs.length]; launchFireworks(2); }
+
+    function copyReply() {
+      const v = document.getElementById("replyInput").value.trim() || "Happy New Year 2027 💖";
+      navigator.clipboard?.writeText(v).catch(() => {});
+      document.getElementById("copyMsg").innerText = "ကူးယူပြီးပါပြီ — Telegram ထဲ Paste လုပ်ပို့လိုက်ပါ";
+    }
+
+    (function initScratch() {
+      const c = document.getElementById("vowCanvas"), wrap = c.parentElement;
+      c.width = wrap.clientWidth; c.height = wrap.clientHeight;
+      const sctx = c.getContext("2d");
+      sctx.fillStyle = "#d6336c"; sctx.fillRect(0, 0, c.width, c.height);
+      sctx.fillStyle = "#fff"; sctx.font = "bold 15px sans-serif"; sctx.textAlign = "center";
+      sctx.fillText("လက်နဲ့ ခြစ်ပြီး ဖတ်ကြည့်ပါ ✨", c.width / 2, c.height / 2);
+      let down = false;
+      const erase = (x, y) => { const r = c.getBoundingClientRect(); sctx.globalCompositeOperation = "destination-out"; sctx.beginPath(); sctx.arc(x - r.left, y - r.top, 24, 0, Math.PI * 2); sctx.fill(); };
+      c.onpointerdown = e => { down = true; erase(e.clientX, e.clientY); };
+      c.onpointermove = e => { if (down) erase(e.clientX, e.clientY); };
+      window.addEventListener("pointerup", () => { down = false; });
+    })();
+  </script>
+</body>
+</html>
